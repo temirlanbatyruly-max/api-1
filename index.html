@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+</head>
+<style>
+    * {
+        margin: 0;
+    }
+    body {
+        display: flex;
+        flex-direction: column;
+        gap: 100px;
+        font-family: sans-serif;
+        background-color: #fab22e;
+        margin: 0;
+        padding: 50px;
+    }
+    .first-container {
+        padding: 50px;
+        background-color: #15161a;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        flex-direction: column;
+        box-shadow: 0 1.4em 3em rgba(20, 16, 39, 0.3);
+    }
+    span {
+        font-size: 100px;
+    }
+    .joke-btn {
+        background-color: #fab22e;
+        font-weight: 600;
+        font-size: 20px;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        cursor: pointer;
+        transition: 0.2s ease;
+
+        &:hover{
+            opacity: 0.8;
+            transition: 0.2s ease;
+        }
+    }
+    .joke-text {
+        width: 400px;
+        font-size: 18px;
+        color: white;
+        text-align: center;
+        opacity: 0;
+    }
+    .fade {
+        opacity: 1;
+        transition: opacity 1.5s;
+    }
+    .second-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 3em 1.5em;
+        background-color: #ffffff;
+        border-radius: 0.6em;
+        box-shadow: 0 1.4em 3em rgba(20, 16, 39, 0.3);
+    }
+    .second-container img {
+        display: block;
+        height: 25em;
+        max-width: 80%;
+        margin: 0 auto 1em auto;
+    }
+    .second-container h3 {
+        display: block;
+        font-size: 1em;
+        margin: 0.5em auto 2em auto;
+        width: 70%;
+        font-weight: 400;
+        text-align: center;
+        text-transform: capitalize;
+        color: #737081;
+        letter-spacing: 0.03em;
+    }
+    .second-container button {
+        display: block;
+        margin: 0 auto;
+        font-size: 1.2em;
+        padding: 0.8em 2em;
+        border-radius: 2em;
+        background-color: #7f5eff;
+        border: none;
+        outline: none;
+        color: #ffffff;
+        cursor: pointer;
+    }
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        background-color: #15161a;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px -2px rgba(20, 16, 39, 0.3);
+    }
+    nav p {
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+        z-index: 10;
+        transition: 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+            transition: 0.2s ease;
+            transform: translateY(-4px);
+        }
+    }
+</style>
+<body>
+    <nav>
+        <p id="fir">Random Joke Generator</p>
+        <p id="sec">Random Meme Generator</p>
+    </nav>
+    <div class="first-container">
+        <span>&#128514;</span>
+        <p class="joke-text fade"></p>
+        <button class="joke-btn">Get random joke</button>
+    </div>
+    <div class="second-container">
+        <img src="demo-meme.jpg" alt="meme" id="meme" />
+        <h3 id="title">hahaha!</h3>
+        <button id="get-meme-btn">Get Meme</button>
+    </div>
+    <script>
+        const meme = document.getElementById("meme");
+        const title = document.getElementById("title");
+        const getMemeBtn = document.getElementById("get-meme-btn");
+        
+        function getMeme() {
+            let url = "https://meme-api.com/gimme/";
+            let subreddits = ["catmemes", "wholesomemes", "dogmemes", "me_irl"];
+            let randomSubreddit = subreddits[Math.floor(Math.random() * subreddits.length)];
+            fetch(url + randomSubreddit)
+                .then((resp) => resp.json())
+                .then((data) => {
+                    let memeImg = new Image();
+                    memeImg.onload = () => {
+                        meme.src = data.url;
+                        title.innerHTML = data.title;
+                    };
+                    memeImg.src = data.url;
+                });
+        }
+
+        const jokeText = document.querySelector('.joke-text')
+        const jokeBtn = document.querySelector('.joke-btn')
+        const fir = document.getElementById('fir')
+        const sec = document.getElementById('sec')
+        const firstContainer = document.querySelector('.first-container')
+        const secondContainer = document.querySelector('.second-container')
+
+        function getJoke() {
+            const url = 'https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single'
+            jokeText.classList.remove('fade')
+            fetch(url).then(data => data.json()).then(response => {
+                jokeText.textContent = response.joke
+                jokeText.classList.add('fade')
+            })
+        }
+
+        jokeBtn.addEventListener('click', getJoke)
+        getMemeBtn.addEventListener('click', getMeme)
+        fir.addEventListener('click', function() {
+            firstContainer.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            })
+        })
+        sec.addEventListener('click', function() {
+            secondContainer.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            })
+        })
+    </script>
+</body>
+</html>
